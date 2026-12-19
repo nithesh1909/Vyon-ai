@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYON AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202a3d;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #55c8ff;
+}
+
+.status {
+  color: #38e69a;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome span {
+  color: #55c8ff;
+}
+
+.welcome p {
+  color: #9ba9bd;
+}
+
+.chat-box {
+  background: #111a2b;
+  border: 1px solid #273650;
+  border-radius: 15px;
+  padding: 18px;
+  min-height: 300px;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 12px;
+  max-width: 90%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #1b2940;
+  align-self: flex-start;
+}
+
+.user {
+  background: #075c91;
+  align-self: flex-end;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #34445e;
+  outline: none;
+  background: #080d18;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  background: #168ed0;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.feature {
+  background: #111a2b;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #273650;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  color: #9ba9bd;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  padding: 30px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ VYON AI</div>
+  <div class="status">● Online</div>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <h1>Hello, I'm <span>VYON</span></h1>
+    <p>Your Personal AI Assistant</p>
+  </div>
+
+  <div class="chat-box">
+    <div class="messages" id="messages">
+      <div class="message bot">
+        Hello! 👋 I'm VYON AI. How can I help you today?
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input
+        id="question"
+        type="text"
+        placeholder="Ask me anything..."
+      >
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h3>💬 AI Chat</h3>
+      <p>Personal AI conversation</p>
+    </div>
+
+    <div class="feature">
+      <h3>🧠 Smart Brain</h3>
+      <p>Intelligent assistance</p>
+    </div>
+
+    <div class="feature">
+      <h3>⚡ Quick Help</h3>
+      <p>Get instant assistance</p>
+    </div>
+
+    <div class="feature">
+      <h3>🚀 Productivity</h3>
+      <p>Improve your workflow</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  VYON AI © 2026 | Built with passion
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+
+  messages.appendChild(userMessage);
+  input.value = "";
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message bot";
+  botMessage.textContent =
+    "I'm VYON! Your message has been received. AI connection will be activated in the next development phase. 🚀";
+
+  messages.appendChild(botMessage);
+  messages.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+document.getElementById("question").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
